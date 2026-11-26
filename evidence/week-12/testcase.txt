@@ -1,0 +1,103 @@
+========================================
+Test Cascade A -- Menghapus Course Dummy
+========================================
+
+A. Buat data dummy
+Masukkan kode berikut di Tinker:
+$course = Course::create([
+    'code' => 'TEST-CASCADE-COURSE',
+    'name' => 'Course Cascade Test',
+    'fee' => 10000,
+    'quota' => 5,
+    'start_date' => now()->addWeek()->toDateString(),
+    'status' => 'active',
+]);
+
+$participant = Participant::create([
+    'name' => 'Dummy Cascade Course',
+    'email' => 'cascade.course@example.test',
+]);
+
+Enrollment::create([
+    'participant_id' => $participant->id,
+    'course_id' => $course->id,
+    'status' => 'registered',
+]);
+
+B. Periksa jumlah enrollment
+Enrollment::where('course_id', $course->id)->count();
+Hasil yang diharapkan: 1
+
+C. Hapus course dummy
+$course->delete();
+Hasil yang diharapkan: true
+
+Periksa kembali jumlah enrollment:
+Enrollment::where('course_id', $course->id)->count();
+Hasil yang diharapkan: 0
+
+Pastikan participant masih ada:
+Participant::find($participant->id) !== null;
+Hasil yang diharapkan: true
+
+Kesimpulan Test A: Enrollment yang terkait dengan course ikut
+terhapus, sedangkan participant tetap ada.
+
+=============================================
+Test Cascade B -- Menghapus Participant Dummy
+=============================================
+
+A. Buat data dummy kedua
+$course2 = Course::create([
+    'code' => 'TEST-CASCADE-PART',
+    'name' => 'Participant Cascade Test',
+    'fee' => 10000,
+    'quota' => 5,
+    'start_date' => now()->addDays(10)->toDateString(),
+    'status' => 'active',
+]);
+
+$participant2 = Participant::create([
+    'name' => 'Dummy Participant Delete',
+    'email' => 'cascade.participant@example.test',
+]);
+
+Enrollment::create([
+    'participant_id' => $participant2->id,
+    'course_id' => $course2->id,
+    'status' => 'registered',
+]);
+
+B. Periksa jumlah enrollment
+Enrollment::where('participant_id', $participant2->id)->count();
+Hasil yang diharapkan: 1
+
+C. Hapus participant dummy
+$participant2->delete();
+Hasil yang diharapkan: true
+
+Periksa kembali jumlah enrollment:
+Enrollment::where('participant_id', $participant2->id)->count();
+Hasil yang diharapkan: 0
+
+Pastikan course masih ada:
+Course::find($course2->id) !== null;
+Hasil yang diharapkan: true
+
+Kesimpulan Test B: Enrollment yang terkait dengan participant ikut
+terhapus, sedangkan course tetap ada.
+
+Bersihkan Data Dummy yang Tersisa
+Setelah kedua pengujian selesai, hapus data dummy yang masih tersisa:
+$course2->delete();
+$participant->delete();
+Perintah ini membersihkan course kedua dan participant yang tersisa dari
+Test A.
+
+6. Kesimpulan Pengujian
+  Data induk yang dihapus   Enrollment terkait   Entity lainnya
+  Course                    Ikut terhapus        Participant tetap ada
+Participant               Ikut terhapus        Course tetap ada
+
+Cascade menghapus data enrollments yang bergantung pada data induk
+yang dihapus. Cascade tidak menghapus entity induk lainnya.

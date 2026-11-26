@@ -1,82 +1,31 @@
+
 <?php
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
-Route::resource('courses', CourseController::class);
+use App\Http\Controllers\EnrollmentController;
+
+// Halaman Beranda
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
+// CRUD Course
+Route::resource('courses', CourseController::class);
 
-use Illuminate\Http\Request; 
-Route::get('/pendaftaran', function () {    
-    $courses = [
-    1 => ['name' => 'Web Dasar'],
-    2 => ['name' => 'PHP Dasar'],
-    3 => ['name' => 'Laravel Dasar'], ];    
-    return view('enrollments.create', compact('courses')); })
-    ->name('enrollments.create'); 
-    
-    Route::post('/pendaftaran/preview', function (Request $request) {    
-        $data = $request->validate([
-        'name' => ['required', 'string', 'min:3', 'max:100'],       
-        'email' => ['required', 'email'],
-        'course_id' => ['required', 'integer'],    ]);    
-        return back()        
-        ->with('success', 'Form lolos validasi. Database akan ditambahkan pada pertemuan berikutnya.')        
-        ->withInput(); })->name('enrollments.preview');
+// CRUD Enrollment
+Route::resource('enrollments', EnrollmentController::class)
+    ->only(['index', 'create', 'store']);
 
-    Route::get('/courses/{course}/availability', function (int $course) {    
-        $availability = [        
-            1 => ['course' => 'Web Dasar', 'remaining' => 12,],        
-            2 => ['course' => 'PHP Dasar', 'remaining' => 8,],        
-            3 => ['course' => 'Laravel Dasar', 'remaining' => 4,],];    
-            abort_unless(isset($availability[$course]), 404);    
-            return response()->json($availability[$course]); })
-            ->name('courses.availability');
-
-  
-
-Route::get('/pendaftaran', function () {
-    $courses = [
-        1 => ['name' => 'Web Dasar'],
-        2 => ['name' => 'PHP Dasar'],
-        3 => ['name' => 'Laravel Dasar'],
-    ];
-
-    return view('enrollments.create', compact('courses'));
-})->name('enrollments.create');
-
-Route::post('/pendaftaran/preview', function (Request $request) {
-    $data = $request->validate([
-        'name' => ['required', 'string', 'min:3', 'max:100'],
-        'email' => ['required', 'email'],
-        'course_id' => ['required', 'integer'],
-    ]);
-
-    return back()
-        ->with('success', 'Form lolos validasi. Database akan ditambahkan pada pertemuan berikutnya.')
-        ->withInput();
-})->name('enrollments.preview');
-
+// Cek Ketersediaan Kursi
 Route::get('/courses/{course}/availability', function (int $course) {
-
     $availability = [
-        1 => [
-            'course' => 'Web Dasar',
-            'remaining' => 12,
-        ],
-        2 => [
-            'course' => 'PHP Dasar',
-            'remaining' => 8,
-        ],
-        3 => [
-            'course' => 'Laravel Dasar',
-            'remaining' => 4,
-        ],
+        1 => ['course' => 'Web Dasar', 'remaining' => 12],
+        2 => ['course' => 'PHP Dasar', 'remaining' => 8],
+        3 => ['course' => 'Laravel Dasar', 'remaining' => 4],
     ];
 
     abort_unless(isset($availability[$course]), 404);
 
     return response()->json($availability[$course]);
-
 })->name('courses.availability');

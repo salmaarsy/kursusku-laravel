@@ -5,10 +5,9 @@
 @section('content')
 
 <div class="enrollment-page">
-
     <div class="enrollment-wrapper">
 
-        {{-- Header Formulir --}}
+        {{-- Header --}}
         <div class="enrollment-header">
             <span class="enrollment-subtitle">✦ KURSUSKU</span>
 
@@ -16,7 +15,7 @@
 
             <p>
                 Mulai perjalanan belajar Anda bersama KursusKu.
-                Pilih kursus yang sesuai dengan minat dan kebutuhan Anda.
+                Pilih peserta dan kursus yang ingin didaftarkan.
             </p>
         </div>
 
@@ -28,88 +27,76 @@
                 <p>Lengkapi informasi berikut dengan benar.</p>
             </div>
 
-            <form method="POST" action="{{ route('enrollments.preview') }}">
+            <form method="POST" action="{{ route('enrollments.store') }}">
                 @csrf
 
-                {{-- Nama --}}
+                {{-- Participant --}}
                 <div class="enrollment-field">
-                    <label for="name">Nama Lengkap</label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="{{ old('name') }}"
-                        class="form-control @error('name') is-invalid @enderror"
-                        placeholder="Masukkan nama lengkap Anda"
-                        required
-                    >
-
-                    @error('name')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                {{-- Email --}}
-                <div class="enrollment-field">
-                    <label for="email">Alamat Email</label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        class="form-control @error('email') is-invalid @enderror"
-                        placeholder="contoh@email.com"
-                        required
-                    >
-
-                    @error('email')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                {{-- Pilihan Kursus --}}
-                <div class="enrollment-field">
-                    <label for="course_id">Pilih Kursus</label>
+                    <label for="participant_id">Pilih Participant</label>
 
                     <select
-                        id="course_id"
+                        name="participant_id"
+                        id="participant_id"
+                        class="form-select @error('participant_id') is-invalid @enderror"
+                        required
+                    >
+                        <option value="">-- Pilih Participant --</option>
+
+                        @foreach ($participants as $participant)
+                            <option
+                                value="{{ $participant->id }}"
+                                @selected(old('participant_id') == $participant->id)
+                            >
+                                {{ $participant->name }} - {{ $participant->email }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @error('participant_id')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                {{-- Course --}}
+                <div class="enrollment-field">
+                    <label for="course_id">Pilih Course</label>
+
+                    <select
                         name="course_id"
+                        id="course_id"
                         class="form-select @error('course_id') is-invalid @enderror"
                         required
                     >
-                        <option value="">-- Pilih Kursus --</option>
+                        <option value="">-- Pilih Course --</option>
 
-                        @foreach ($courses as $id => $course)
+                        @foreach ($courses as $course)
                             <option
-                                value="{{ $id }}"
-                                @selected(old('course_id') == $id)
+                                value="{{ $course->id }}"
+                                @selected(old('course_id') == $course->id)
                             >
-                                {{ $course['name'] }}
+                                {{ $course->code }} - {{ $course->name }}
                             </option>
                         @endforeach
-
                     </select>
 
                     @error('course_id')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
                     @enderror
                 </div>
 
-                {{-- Ketersediaan Kursi --}}
-                <div
-                    id="availability"
-                    class="enrollment-availability"
-                    role="status"
-                >
+                {{-- Informasi --}}
+                <div class="enrollment-availability" role="status">
                     <span>✦</span>
-                    Pilih kursus untuk melihat sisa kursi yang tersedia.
+                    Pastikan peserta dan kursus sudah sesuai sebelum menyimpan pendaftaran.
                 </div>
 
                 {{-- Pesan Error --}}
                 @if ($errors->any())
-                    <div class="alert alert-danger">
+                    <div class="alert alert-danger mt-3">
                         <strong>Periksa kembali data Anda!</strong>
 
                         <ul class="mb-0 mt-2">
@@ -128,7 +115,7 @@
                     </a>
 
                     <button type="submit" class="enrollment-submit">
-                        Kirim Pendaftaran <span>→</span>
+                        Simpan Enrollment <span>→</span>
                     </button>
 
                 </div>
@@ -142,7 +129,6 @@
         </div>
 
     </div>
-
 </div>
 
 @endsection
