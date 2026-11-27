@@ -1,13 +1,9 @@
-<?php
-
-namespace App\Http\Controllers;
-
+<?php namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Participant;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-
 class EnrollmentController extends Controller
 {
     // Menampilkan formulir tambah enrollment
@@ -21,7 +17,6 @@ class EnrollmentController extends Controller
             'courses'
         ));
     }
-
     // Menyimpan enrollment
     public function store(Request $request)
     {
@@ -30,11 +25,10 @@ class EnrollmentController extends Controller
                 'required',
                 'exists:participants,id',
                 [
-    'course_id.unique' =>
-        'Participant ini sudah terdaftar pada course tersebut.',
+            'course_id.unique' =>
+             'Participant ini sudah terdaftar pada course tersebut.',
 ]
             ],
-
             'course_id' => [
                 'required',
                 'exists:courses,id',
@@ -43,16 +37,12 @@ class EnrollmentController extends Controller
                         return $query->where(
                             'participant_id',
                             $request->participant_id
-                        );
-                        
+                        );   
                     }),
             ],
         ]);
-
         $data['status'] = 'registered';
-
         Enrollment::create($data);
-
         return redirect()
             ->route('enrollments.create')
             ->with('success', 'Enrollment berhasil disimpan.');
@@ -62,7 +52,6 @@ class EnrollmentController extends Controller
     $enrollments = Enrollment::with(['participant', 'course'])
         ->latest()
         ->get();
-
     return view('enrollments.index', compact('enrollments'));
 }
 }

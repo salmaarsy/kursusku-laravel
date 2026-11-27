@@ -4,52 +4,60 @@
 
 @section('content')
 
-<div class="container py-5">
+<div class="container-fluid py-4 courses-page">
+
     <section class="courses-section">
 
-        {{-- Header Halaman --}}
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-            <div>
-                <span class="section-label">DATA PEMBELAJARAN</span>
+        {{-- HEADER HALAMAN --}}
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-                <h1 class="courses-title mt-3">
+            <div>
+                <span class="section-label">
+                    <i class="fas fa-book-open me-2"></i>
+                    DATA PEMBELAJARAN
+                </span>
+
+                <h1 class="courses-title mt-3 mb-2">
+                    <i class="fas fa-book-open me-2"></i>
                     Daftar Kursus
                 </h1>
 
-                <p class="courses-subtitle">
+                <p class="courses-subtitle mb-0">
                     Kelola dan lihat semua kursus yang tersedia di KursusKu.
                 </p>
             </div>
 
             <a href="{{ route('courses.create') }}" class="btn btn-purple">
-                + Tambah Kursus
+                <i class="fas fa-plus me-2"></i>
+                Tambah Kursus
             </a>
+
         </div>
 
-        {{-- Notifikasi Berhasil --}}
+        {{-- NOTIFIKASI --}}
         @if(session('success'))
-            <div class="alert alert-success rounded-3">
+            <div class="kursusku-alert">
+                <i class="fas fa-check-circle me-2"></i>
                 {{ session('success') }}
             </div>
         @endif
 
-        {{-- Form Pencarian dan Filter --}}
+        {{-- PENCARIAN DAN FILTER --}}
         <form method="GET"
               action="{{ route('courses.index') }}"
-              class="row g-2 mb-4">
+              class="row g-2 mb-4 course-filter">
 
-            {{-- Pencarian --}}
-            <div class="col-md-6">
+            <div class="col-lg-6 col-md-12">
                 <input
                     type="search"
                     name="q"
                     value="{{ $search ?? request('q') }}"
                     class="form-control"
-                    placeholder="Cari kode atau nama kursus">
+                    placeholder="Cari kode atau nama kursus..."
+                >
             </div>
 
-            {{-- Filter Status --}}
-            <div class="col-md-3">
+            <div class="col-lg-3 col-md-6">
                 <select name="status" class="form-select">
 
                     <option value="">Semua Status</option>
@@ -72,30 +80,35 @@
                 </select>
             </div>
 
-            {{-- Tombol Pencarian --}}
-            <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-purple">
+            <div class="col-lg-3 col-md-6 d-flex gap-2">
+
+                <button type="submit" class="btn btn-purple btn-search">
+                    <i class="fas fa-search me-1"></i>
                     Cari
                 </button>
 
                 <a href="{{ route('courses.index') }}"
-                   class="btn btn-outline-secondary">
+                   class="btn btn-reset">
+                    <i class="fas fa-sync-alt me-1"></i>
                     Reset
                 </a>
+
             </div>
 
         </form>
 
-        {{-- Tabel Daftar Kursus --}}
+        {{-- TABEL KURSUS --}}
         <div class="card table-card">
-            <div class="card-body p-4">
+
+            <div class="card-body">
 
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle course-table">
+
+                    <table class="table course-table align-middle mb-0">
 
                         <thead>
                             <tr>
-                                <th>No</th>
+                                <th>No.</th>
                                 <th>Kode Kursus</th>
                                 <th>Nama Kursus</th>
                                 <th>Biaya</th>
@@ -111,86 +124,96 @@
                             @forelse($courses as $course)
 
                                 <tr>
-                                    {{-- Nomor --}}
+
+                                    {{-- NOMOR --}}
                                     <td>
                                         {{ $courses->firstItem() + $loop->index }}
                                     </td>
 
-                                    {{-- Kode Kursus --}}
+                                    {{-- KODE KURSUS --}}
                                     <td>
-                                        {{ $course->code }}
+                                        <span class="course-code">
+                                            {{ $course->code }}
+                                        </span>
                                     </td>
 
-                                    {{-- Nama Kursus --}}
-                                    <td class="fw-semibold">
+                                    {{-- NAMA KURSUS --}}
+                                    <td class="course-name">
                                         {{ $course->name }}
                                     </td>
 
-                                    {{-- Biaya --}}
+                                    {{-- BIAYA --}}
                                     <td>
                                         Rp{{ number_format($course->fee, 0, ',', '.') }}
                                     </td>
 
-                                    {{-- Kuota --}}
+                                    {{-- KUOTA --}}
                                     <td>
                                         {{ $course->quota }}
                                     </td>
 
-                                    {{-- Tanggal Mulai --}}
+                                    {{-- TANGGAL MULAI --}}
                                     <td>
                                         {{ $course->start_date
                                             ? \Carbon\Carbon::parse($course->start_date)->format('d-m-Y')
                                             : '-' }}
                                     </td>
 
-                                    {{-- Status --}}
+                                    {{-- STATUS --}}
                                     <td>
-                                        <span class="status-badge">
+
+                                        <span class="status-badge status-{{ strtolower($course->status) }}">
                                             {{ ucfirst($course->status) }}
                                         </span>
+
                                     </td>
 
-                                    {{-- Tombol Aksi --}}
-                                    <td class="text-center">
-                                        <div class="d-flex justify-content-center align-items-center gap-2 flex-nowrap">
+                                    {{-- AKSI --}}
+                                    <td>
 
-                                            {{-- Detail --}}
+                                        <div class="course-actions">
+
+                                            {{-- DETAIL --}}
                                             <a href="{{ route('courses.show', $course) }}"
                                                class="btn btn-detail">
                                                 Detail
                                             </a>
 
-                                            {{-- Edit --}}
+                                            {{-- EDIT --}}
                                             <a href="{{ route('courses.edit', $course) }}"
                                                class="btn btn-edit">
                                                 Edit
                                             </a>
 
-                                            {{-- Hapus --}}
+                                            {{-- HAPUS --}}
                                             <form
                                                 action="{{ route('courses.destroy', $course) }}"
                                                 method="POST"
-                                                class="m-0"
                                                 onsubmit="return confirm('Apakah Anda yakin ingin menghapus kursus ini?')">
 
                                                 @csrf
                                                 @method('DELETE')
 
-                                                <button type="submit" class="btn btn-delete">
+                                                <button type="submit"
+                                                        class="btn btn-delete">
+                                                    <i class="fas fa-trash-alt me-1"></i>
                                                     Hapus
                                                 </button>
 
                                             </form>
 
                                         </div>
+
                                     </td>
+
                                 </tr>
 
                             @empty
 
                                 <tr>
-                                    <td colspan="8" class="text-center py-4">
-                                        Belum ada data kursus.
+                                    <td colspan="8" class="text-center empty-data">
+                                        <i class="fas fa-folder-open fa-2x mb-2"></i>
+                                        <p class="mb-0">Belum ada data kursus.</p>
                                     </td>
                                 </tr>
 
@@ -199,22 +222,36 @@
                         </tbody>
 
                     </table>
-                    <div class="mt-3">
-    {{ $courses->links() }}
-</div>
+
                 </div>
 
-                {{-- Pagination --}}
-                @if(method_exists($courses, 'links'))
-                    <div class="mt-4">
-                       {{ $courses->links('pagination::bootstrap-5') }}
+                {{-- INFORMASI DATA DAN PAGINATION --}}
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
+
+                    <div class="data-information">
+                        <i class="fas fa-info-circle me-1"></i>
+
+                        Menampilkan
+                        {{ $courses->firstItem() ?? 0 }}
+                        -
+                        {{ $courses->lastItem() ?? 0 }}
+                        dari
+                        {{ $courses->total() }}
+                        data
                     </div>
-                @endif
+
+                    <div class="course-pagination">
+                        {{ $courses->appends(request()->query())->links('pagination::bootstrap-5') }}
+                    </div>
+
+                </div>
 
             </div>
+
         </div>
 
     </section>
+
 </div>
 
 @endsection

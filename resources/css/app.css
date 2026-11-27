@@ -1,91 +1,162 @@
-
-/* =========================================
-   1. IMPORT BOOTSTRAP DAN FONT POPPINS
-========================================= */
+/* =========================================================
+   KURSUSKU - GLOBAL STYLESHEET
+   Tema: gradasi ungu, lavender, dan putih keunguan
+   Ukuran: Balanced V3 dengan navbar sedikit lebih besar
+========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-
-/* =========================================
-   2. PENGATURAN DASAR WEBSITE
-========================================= */
-
+/* =========================================================
+   1. WARNA, RESET, DAN PENGATURAN DASAR
+========================================================= */
 :root {
     --warna-utama: #7653c7;
     --warna-gelap: #563b91;
     --warna-muda: #a987f5;
     --warna-background: #fcfaff;
     --warna-border: #e6ddf3;
+    --warna-teks: #4f4168;
+    --warna-teks-muted: #70647d;
+    --warna-gradasi: linear-gradient(115deg, #8957ed, #a987f5);
+    --warna-lavender: #f0e8fc;
+    --warna-garis: #eee5f7;
 
     --bs-primary: #7653c7;
     --bs-primary-rgb: 118, 83, 199;
+    --bs-link-color: #7653c7;
+    --bs-link-hover-color: #563b91;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
     background: #f7f8fa;
+    color: var(--warna-teks);
     font-family: 'Poppins', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
+img {
+    max-width: 100%;
 }
 
 .navbar-brand {
     font-weight: 800;
 }
 
+main > .container,
+main.container {
+    max-width: 1200px;
+    padding-top: 19px;
+    padding-bottom: 21px;
+}
 
-/* =========================================
-   3. NAVBAR KURSUSKU
-========================================= */
-
+/* =========================================================
+   2. NAVBAR KURSUSKU
+========================================================= */
 .navbar-kursusku {
-    background: linear-gradient(
-        115deg,
-        #8957ed,
-        #a987f5
-    );
-
-    padding: 18px 0;
+    width: 100%;
+    padding: 10px 0 !important;
+    background: var(--warna-gradasi) !important;
+    box-shadow: 0 3px 12px rgba(86, 59, 145, 0.11);
 }
 
 .navbar-kursusku .navbar-brand {
+    padding-top: 3px;
+    padding-bottom: 3px;
     color: #ffffff !important;
-    font-size: 30px;
+    font-size: 25px;
     font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
 }
 
-.navbar-kursusku .nav-link {
+.navbar-kursusku .navbar-nav {
+    align-items: center;
+    gap: 7px;
+}
+
+.navbar-kursusku .navbar-nav .nav-link,
+.navbar-kursusku .nav-button {
+    display: inline-block;
+    padding: 7px 13px !important;
     color: #ffffff !important;
-    font-size: 14px;
-    font-weight: 700;
-    margin-left: 25px;
-    transition: 0.3s ease;
+    background: rgba(86, 59, 145, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.navbar-kursusku .nav-link:hover {
-    color: #eee4ff !important;
+.navbar-kursusku .navbar-nav .nav-link:hover,
+.navbar-kursusku .navbar-nav .nav-link:focus,
+.navbar-kursusku .nav-button:hover,
+.navbar-kursusku .nav-button:focus {
+    color: #ffffff !important;
+    background: rgba(45, 8, 133, 0.48);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.navbar-kursusku .navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(45, 8, 133, 0.48);
+    border-color: #ffffff;
+}
+
+.navbar-kursusku form {
+    margin: 0;
 }
 
 .navbar-kursusku .navbar-toggler {
-    border-color: rgba(255, 255, 255, 0.6);
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
 }
 
 .navbar-kursusku .navbar-toggler:focus {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }
 
+.navbar-kursusku .navbar-toggler-icon {
+    width: 1.3em;
+    height: 1.3em;
+}
 
-/* =========================================
-   4. TEMA WARNA BOOTSTRAP
-========================================= */
-
+/* =========================================================
+   3. KOMPONEN UMUM BOOTSTRAP
+========================================================= */
 .btn-primary {
+    color: #ffffff;
     background-color: var(--warna-utama);
     border-color: var(--warna-utama);
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #ffffff;
     background-color: var(--warna-gelap);
     border-color: var(--warna-gelap);
 }
@@ -95,7 +166,9 @@ body {
     border-color: var(--warna-utama);
 }
 
-.btn-outline-primary:hover {
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    color: #ffffff;
     background-color: var(--warna-utama);
     border-color: var(--warna-utama);
 }
@@ -108,333 +181,2757 @@ body {
     background-color: var(--warna-utama) !important;
 }
 
+.form-control:focus,
+.form-select:focus {
+    border-color: #a58ae3;
+    box-shadow: 0 0 0 3px rgba(118, 83, 199, 0.12);
+}
 
-/* =========================================
-   5. HALAMAN PENDAFTARAN
-========================================= */
+.btn-purple {
+    padding: 9px 16px;
+    color: #ffffff;
+    background: linear-gradient(115deg, #8052ce, #a987f5);
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
 
-.enrollment-page {
-    min-height: 80vh;
-    padding: 35px 0 45px;
+.btn-purple:hover,
+.btn-purple:focus {
+    color: #ffffff;
+    background: linear-gradient(115deg, #6339aa, #8957ed);
+}
 
+.btn-back {
+    padding: 9px 15px;
+    color: #8052ce;
+    background: #f0e5ff;
+    border: 1px solid #e2d1fa;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-back:hover {
+    color: #593b91;
+    background: #e3d1fa;
+}
+
+/* =========================================================
+   4. BERANDA / HOME
+========================================================= */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 22px;
+    min-height: 280px;
+    padding: 26px 30px;
+    margin: 18px auto 22px;
+    background: linear-gradient(115deg, #f3eaff, #fbf8ff, #eee4ff);
+    border: 1px solid #e7d9fa;
+    border-radius: 24px;
+    box-shadow: 0 10px 28px rgba(86, 59, 145, 0.07);
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero > div > p:first-child,
+.hero-label {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 13px;
+    margin-bottom: 10px;
+    color: #7653c7;
+    background: #ffffff;
+    border: 1px solid #e1d1fa;
+    border-radius: 30px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.hero h1,
+.hero-content h1 {
+    max-width: 780px;
+    margin-bottom: 10px;
+    color: #563b91;
+    font-size: clamp(24px, 2.6vw, 33px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.hero > div > p:nth-of-type(2),
+.hero-description {
+    margin-bottom: 14px;
+    color: #5e536c;
+    font-size: 12.5px;
+    line-height: 1.58;
+}
+
+.hero-image {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero img,
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 315px;
+    max-height: 200px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 15px;
+}
+
+.hero .card-link,
+.card-link {
+    display: inline-block;
+    padding: 8px 13px;
+    color: #7653c7;
+    background: #ffffff;
+    border: 1px solid #d9c7fa;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.hero .card-link:hover,
+.card-link:hover {
+    color: #ffffff;
+    background: #7653c7;
+    border-color: #7653c7;
+    transform: translateY(-2px);
+}
+
+.courses {
+    width: 100%;
+    padding: 24px 25px;
+    margin: 20px auto 22px;
+    background: linear-gradient(135deg, #f0e5ff, #fcf9ff);
+    border: 1px solid #eee5fa;
+    border-radius: 24px;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 19px;
+    text-align: center;
+}
+
+.section-heading .subtitle,
+.subtitle {
+    display: inline-block;
+    padding: 6px 13px;
+    margin-bottom: 9px;
+    color: #7653c7;
+    background: #eee5ff;
+    border: 1px solid #dfd0fa;
+    border-radius: 30px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+    color: #563b91;
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin-bottom: 0;
+    color: #70647d;
+    font-size: 12.5px;
+    line-height: 1.58;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.course-grid .card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e6ddf3;
+    border-radius: 16px;
+    box-shadow: 0 7px 18px rgba(86, 59, 145, 0.07);
+    transition: 0.3s ease;
+}
+
+.course-grid .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 11px 22px rgba(86, 59, 145, 0.12);
+}
+
+.card-icon {
+    display: flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 11px;
+    color: #7653c7;
+    background: #f0e8fc;
+    border: 1px solid #e4d6fa;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.course-grid .card small {
+    margin-bottom: 5px;
+    color: #9879d2;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.course-grid .card h3 {
+    margin: 6px 0 8px;
+    color: #563b91;
+    font-size: 15.5px;
+    font-weight: 800;
+}
+
+.course-grid .card p {
+    flex-grow: 1;
+    margin-bottom: 12px;
+    color: #70647d;
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+.course-grid .card .card-link {
+    margin-top: 8px;
+    padding: 7px 11px;
+    font-size: 10.5px;
+}
+
+/* =========================================================
+   5. HALAMAN DAFTAR KURSUS DAN KATALOG
+========================================================= */
+.courses-section {
+    min-height: 0;
+    padding: 24px 25px;
+    margin: 0;
+    background: linear-gradient(135deg, #f0e4ff, #fcf8ff);
+    border: 1px solid #eadcf8;
+    border-radius: 23px;
+    box-shadow: 0 8px 24px rgba(86, 59, 145, 0.06);
+}
+
+.section-label {
+    display: inline-block;
+    padding: 6px 13px;
+    color: #8052ce;
+    background: #eee2ff;
+    border: 1px solid #dfd0fa;
+    border-radius: 30px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.courses-title {
+    margin: 0 0 8px;
+    color: #593b91;
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-weight: 800;
+    line-height: 1.32;
+}
+
+.courses-subtitle {
+    margin: 0;
+    color: #75678f;
+    font-size: 12.5px;
+    line-height: 1.58;
+}
+
+/* =========================================================
+   6. PENCARIAN DAN FILTER KURSUS
+========================================================= */
+.course-filter .form-control,
+.course-filter .form-select {
+    min-height: 42px;
+    padding: 8px 11px;
+    color: #4f4168;
+    background: #fcfaff;
+    border: 1px solid #e6ddf3;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    box-shadow: none;
+}
+
+.course-filter .form-control:focus,
+.course-filter .form-select:focus {
+    border-color: #a987f5;
+    box-shadow: 0 0 0 3px rgba(118, 83, 199, 0.10);
+}
+
+.kursusku-alert {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    color: #563b91;
+    background: #f0e8fc;
+    border: 1px solid #dfd0fa;
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+/* =========================================================
+   7. CARD DAN TABEL KURSUS / LAPORAN
+========================================================= */
+.table-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eadcf8;
+    border-radius: 15px;
+    box-shadow: 0 8px 22px rgba(80, 48, 130, 0.07);
+}
+
+.table-card .card-body {
+    padding: 18px !important;
+}
+
+.course-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: #4f4168;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+}
+
+.course-table thead th {
+    padding: 11px 10px;
+    color: #593b91;
+    background: #eee5fa;
+    border-bottom: 2px solid #d9c7f0;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.course-table tbody td {
+    padding: 10px;
+    border-color: #eee5f7;
+    vertical-align: middle;
+}
+
+.course-table tbody tr:hover td {
+    background: #f8f3ff;
+}
+
+.course-table th:last-child,
+.course-table td:last-child {
+    min-width: 195px;
+    white-space: nowrap;
+}
+
+.course-table td:last-child form,
+.course-table form {
+    margin: 0;
+}
+
+.course-table .course-name {
+    min-width: 135px;
+    color: #563b91;
+    font-weight: 600;
+}
+
+.course-code {
+    color: #7653c7;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.course-price {
+    white-space: nowrap;
+}
+
+.course-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.course-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.btn-detail,
+.btn-edit,
+.btn-delete {
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.btn-detail {
+    color: #7045b2;
+    background: #eee5fa;
+    border: 1px solid #d9c7f0;
+}
+
+.btn-detail:hover {
+    color: #593b91;
+    background: #d9c7f0;
+}
+
+.btn-edit {
+    color: #ffffff;
+    background: #8052ce;
+    border: 1px solid #8052ce;
+}
+
+.btn-edit:hover {
+    color: #ffffff;
+    background: #6339aa;
+    border-color: #6339aa;
+}
+
+.btn-delete {
+    color: #7045b2;
+    background: #f3edfc;
+    border: 1px solid #dfd0fa;
+}
+
+.btn-delete:hover {
+    color: #ffffff;
+    background: #7045b2;
+    border-color: #7045b2;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #7045b2;
+    background: #e9ddff;
+    border: 1px solid #dfd0fa;
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Judul kecil di dalam card laporan */
+.report-heading {
+    margin-bottom: 14px;
+}
+
+.report-heading h3 {
+    margin: 0 0 4px;
+    color: #563b91;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.report-heading p {
+    margin: 0;
+    color: #75678f;
+    font-size: 11.5px;
+}
+
+.report-table {
+    min-width: 650px;
+}
+
+.report-table th:last-child,
+.report-table td:last-child {
+    min-width: 100px;
+}
+
+.report-table .report-email {
+    min-width: 175px;
+    overflow-wrap: anywhere;
+}
+
+/* Pagination */
+.table-card .pagination {
+    gap: 4px;
+    margin: 0;
+}
+
+.table-card .page-link {
+    padding: 6px 10px;
+    color: #7653c7;
+    background: #ffffff;
+    border: 1px solid #e6ddf3;
+    border-radius: 7px;
+    font-size: 11px;
+    box-shadow: none;
+}
+
+.table-card .page-item.active .page-link {
+    color: #ffffff;
+    background: #7653c7;
+    border-color: #7653c7;
+}
+
+.table-card .page-link:hover {
+    color: #563b91;
+    background: #f0e8fc;
+}
+
+/* =========================================================
+   8. FORM TAMBAH KURSUS
+========================================================= */
+.form-card {
+    background: #ffffff;
+    border: 1px solid #eadcf8;
+    border-radius: 19px;
+    box-shadow: 0 10px 26px rgba(80, 48, 130, 0.07);
+}
+
+.form-card .card-body {
+    padding: 21px !important;
+}
+
+.form-card .form-label {
+    margin-bottom: 6px;
+    color: #593b91;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    min-height: 42px;
+    padding: 8px 11px;
+    color: #4f4168;
+    border: 1px solid #e2d5f2;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+    border-color: #9a72dc;
+    box-shadow: 0 0 0 3px rgba(128, 82, 206, 0.12);
+}
+
+.form-card .form-control::placeholder {
+    color: #a49ab3;
+}
+
+/* =========================================================
+   9. HALAMAN DETAIL KURSUS
+========================================================= */
+.course-detail-section {
+    background: linear-gradient(135deg, #f0e4ff, #fcf8ff);
+    border: 1px solid #eadcf8;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(80, 48, 130, 0.05);
+}
+
+.course-detail-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #eadcf8;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(80, 48, 130, 0.07);
+}
+
+.course-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.course-detail-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #8052ce;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.course-detail-heading h2 {
+    margin: 0 0 5px;
+    color: #593b91;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.course-detail-heading p {
+    margin: 0;
+    color: #75678f;
+    font-size: 12px;
+}
+
+.course-detail-divider {
+    margin: 15px 0;
+    border-bottom: 1px solid #eee5f7;
+}
+
+.course-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.detail-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: #fcfaff;
+    border: 1px solid #eee5f7;
+    border-radius: 10px;
+}
+
+.detail-label {
+    color: #887b96;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: #593b91;
+    font-size: 12.5px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.detail-description {
+    grid-column: 1 / -1;
+}
+
+.course-detail-card .status-badge {
+    padding: 7px 15px;
+    color: #7045b2;
+    background: #e9ddff;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.course-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    padding-top: 13px;
+    margin-top: 17px;
+    border-top: 1px solid #eee5f7;
+}
+
+.course-detail-actions .btn-back,
+.course-detail-actions .btn-purple {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.course-detail-actions .btn-back:hover,
+.course-detail-actions .btn-purple:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   10. HALAMAN EDIT KURSUS
+========================================================= */
+.edit-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eadcfb;
+    border-radius: 19px;
+    box-shadow: 0 12px 30px rgba(91, 52, 150, 0.07);
+}
+
+.edit-card .card-body {
+    padding: 21px !important;
+}
+
+.edit-card-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee5fa;
+}
+
+.edit-card-header h5 {
+    margin: 0 0 4px;
+    color: #563b91;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.edit-card-header p {
+    margin: 0;
+    color: #777087;
+    font-size: 11.5px;
+}
+
+.edit-card .form-label {
+    margin-bottom: 6px;
+    color: #42316e;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.edit-input {
+    min-height: 42px;
+    padding: 8px 11px;
+    color: #343044;
+    background: #fdfbff;
+    border: 1px solid #e4d7f5;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+textarea.edit-input {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.edit-input:focus {
+    background: #ffffff;
+    border-color: #8957ed;
+    box-shadow: 0 0 0 3px rgba(137, 87, 237, 0.12);
+}
+
+.edit-input::placeholder {
+    color: #aaa1b8;
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding-top: 12px;
+    border-top: 1px solid #eee5fa;
+}
+
+.btn-cancel {
+    padding: 9px 14px;
+    color: #7653c7;
+    background: #ffffff;
+    border: 1px solid #d9c5fa;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.btn-cancel:hover {
+    color: #563b91;
+    background: #f4edff;
+    border-color: #8957ed;
+}
+
+.edit-actions .btn-purple {
+    padding: 9px 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8957ed, #a987f5);
+    border: none;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.edit-actions .btn-purple:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #7040ce, #8957ed);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   11. HALAMAN LOGIN
+   Mendukung .login-panel dan .login-card.
+========================================================= */
+.login-page {
+    min-height: calc(100vh - 65px);
+    padding: 21px 13px 25px;
     background:
-        radial-gradient(
-            circle at top left,
-            #eee4ff 0,
-            transparent 35%
-        ),
+        radial-gradient(circle at top left, #eee4ff 0, transparent 38%),
         #fcfaff;
 }
 
-.enrollment-wrapper {
+.login-wrapper {
     width: 92%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.login-header {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.login-subtitle {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    color: #7653c7;
+    background: #f0e8fc;
+    border: 1px solid #dfd0fa;
+    border-radius: 30px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.login-header h1 {
+    margin: 0 0 6px;
+    color: #563b91;
+    font-size: clamp(24px, 2.9vw, 30px);
+    font-weight: 800;
+}
+
+.login-header p {
+    max-width: 470px;
+    margin: 0 auto;
+    color: #70647d;
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+.login-panel,
+.login-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e6ddf3;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(86, 59, 145, 0.09);
+}
+
+.login-panel::before,
+.login-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #7653c7, #bba6f0);
+    content: '';
+}
+
+.login-panel-heading,
+.login-card-heading {
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #eee8f7;
+}
+
+.login-panel-heading h2,
+.login-card-heading h2 {
+    margin: 0 0 4px;
+    color: #563b91;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.login-panel-heading p,
+.login-card-heading p {
+    margin: 0;
+    color: #70647d;
+    font-size: 11.5px;
+}
+
+.login-field {
+    margin-bottom: 14px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #563b91;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.login-field .form-control {
+    min-height: 42px;
+    padding: 8px 11px;
+    color: #4f4168;
+    background: #fcfaff;
+    border: 1px solid #e6ddf3;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    box-shadow: none;
+}
+
+.login-field .form-control:focus {
+    background: #ffffff;
+    border-color: #a58ae3;
+    box-shadow: 0 0 0 3px rgba(118, 83, 199, 0.12);
+}
+
+.login-field .form-control::placeholder {
+    color: #a49ab3;
+}
+
+.login-field .input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.login-toggle {
+    padding: 0 11px;
+    color: #7653c7 !important;
+    background: #f2ecfc !important;
+    border: 1px solid #e6ddf3 !important;
+    border-radius: 0 9px 9px 0 !important;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.login-toggle:hover,
+.login-toggle:focus {
+    color: #563b91 !important;
+    background: #e9ddfa !important;
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 5px 0 15px;
+}
+
+.login-options .form-check {
+    margin-bottom: 0;
+}
+
+.login-options .form-check-label,
+.login-options a {
+    font-size: 10.5px;
+}
+
+.login-options .form-check-label {
+    color: #70647d;
+}
+
+.login-options .form-check-input {
+    border-color: #c9b6e9;
+}
+
+.login-options .form-check-input:checked {
+    background-color: #7653c7;
+    border-color: #7653c7;
+}
+
+.login-options a {
+    color: #7653c7;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    color: #563b91;
+    text-decoration: underline;
+}
+
+.login-submit {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: #ffffff;
+    background: linear-gradient(115deg, #7653c7, #a987f5);
+    border: none;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(118, 83, 199, 0.2);
+    transition: 0.3s ease;
+}
+
+.login-submit:hover,
+.login-submit:focus {
+    color: #ffffff;
+    background: linear-gradient(115deg, #6943b5, #936be2);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(118, 83, 199, 0.25);
+}
+
+.login-submit span {
+    font-size: 17px;
+}
+
+.login-alert,
+.login-page .alert-danger {
+    padding: 10px 13px;
+    margin-bottom: 16px;
+    color: #7045b2;
+    background: #f3edfc;
+    border: 1px solid #dfd0fa;
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+.login-footer {
+    margin-top: 12px;
+    color: #887b96;
+    font-size: 9.5px;
+    text-align: center;
+}
+
+/* =========================================================
+   12. DASHBOARD
+========================================================= */
+.dashboard-page {
+    min-height: calc(100vh - 65px);
+    padding: 21px 13px 25px;
+    background:
+        radial-gradient(circle at top left, #eee4ff 0, transparent 38%),
+        #fcfaff;
+}
+
+.dashboard-wrapper {
+    width: 94%;
     max-width: 760px;
     margin: 0 auto;
 }
 
+.dashboard-header {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.dashboard-subtitle {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    color: #7653c7;
+    background: #f0e8fc;
+    border: 1px solid #dfd0fa;
+    border-radius: 30px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 6px;
+    color: #563b91;
+    font-size: clamp(24px, 2.9vw, 30px);
+    font-weight: 800;
+}
+
+.dashboard-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #70647d;
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e6ddf3;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(86, 59, 145, 0.09);
+}
+
+.dashboard-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #7653c7, #bba6f0);
+    content: '';
+}
+
+.dashboard-icon {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 27px;
+}
+
+.dashboard-card-content h2 {
+    margin: 0 0 7px;
+    color: #563b91;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.dashboard-card-content p {
+    margin: 0;
+    color: #70647d;
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+.dashboard-divider {
+    margin: 15px 0;
+    border-bottom: 1px solid #eee5f7;
+}
+
+.dashboard-section-title {
+    margin-bottom: 10px;
+}
+
+.dashboard-section-title h3 {
+    margin: 0 0 4px;
+    color: #563b91;
+    font-size: 15.5px;
+    font-weight: 800;
+}
+
+.dashboard-section-title p {
+    margin: 0;
+    color: #887b96;
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+.dashboard-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dashboard-info-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: #fcfaff;
+    border: 1px solid #e6ddf3;
+    border-radius: 10px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-info-item:hover {
+    border-color: #bba6f0;
+    box-shadow: 0 5px 15px rgba(86, 59, 145, 0.06);
+}
+
+.dashboard-info-item span {
+    color: #887b96;
+    font-size: 9.5px;
+    font-weight: 500;
+}
+
+.dashboard-info-item strong {
+    color: #563b91;
+    font-size: 11.5px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.dashboard-button,
+.dashboard-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.dashboard-button {
+    color: #ffffff;
+    background: linear-gradient(115deg, #7653c7, #a987f5);
+    border: 0;
+    box-shadow: 0 6px 15px rgba(118, 83, 199, 0.18);
+}
+
+.dashboard-button:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(118, 83, 199, 0.25);
+}
+
+.dashboard-back {
+    color: #7653c7;
+    background: #f5f0fc;
+    border: 1px solid #e0d1fa;
+}
+
+.dashboard-back:hover {
+    color: #563b91;
+    background: #eee5fa;
+    transform: translateY(-2px);
+}
+
+.dashboard-footer {
+    margin-top: 12px;
+    color: #887b96;
+    font-size: 9.5px;
+    text-align: center;
+}
+
+/* =========================================================
+   13. RESPONSIVE - TABLET DAN PONSEL
+========================================================= */
+@media (max-width: 991px) {
+    .navbar-kursusku .navbar-nav {
+        align-items: stretch;
+        gap: 7px;
+        padding-top: 10px;
+    }
+
+    .navbar-kursusku .navbar-nav .nav-link,
+    .navbar-kursusku .nav-button {
+        display: block;
+        width: 100%;
+        padding: 8px 12px !important;
+        text-align: left;
+    }
+
+    .hero {
+        min-height: 0;
+        padding: 23px 22px;
+        gap: 17px;
+    }
+}
+
+@media (max-width: 768px) {
+    main > .container,
+    main.container {
+        padding: 17px 14px;
+    }
+
+    .courses-section,
+    .courses {
+        padding: 21px 17px;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .enrollment-panel,
+    .login-panel,
+    .login-card,
+    .dashboard-card,
+    .course-detail-card {
+        padding: 20px;
+    }
+
+    .course-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-description {
+        grid-column: auto;
+    }
+
+    .dashboard-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 21px 18px;
+        margin-top: 15px;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .hero > div > p:first-child,
+    .hero-label {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero h1,
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .hero img,
+    .hero-image img {
+        max-width: 300px;
+        max-height: 190px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        font-size: 13px;
+    }
+
+    .navbar-kursusku {
+        padding: 9px 0 !important;
+    }
+
+    .navbar-kursusku .navbar-brand {
+        font-size: 23px;
+    }
+
+    .navbar-kursusku .navbar-nav .nav-link,
+    .navbar-kursusku .nav-button {
+        padding: 8px 12px !important;
+        font-size: 11.5px;
+    }
+
+    main > .container,
+    main.container {
+        padding: 16px 12px;
+    }
+
+    .courses-section,
+    .courses {
+        padding: 19px 14px;
+        border-radius: 19px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .enrollment-page,
+    .login-page,
+    .dashboard-page {
+        padding: 18px 10px 21px;
+    }
+
+    .enrollment-wrapper,
+    .login-wrapper,
+    .dashboard-wrapper {
+        width: 96%;
+    }
+
+    .enrollment-panel,
+    .login-panel,
+    .login-card,
+    .dashboard-card,
+    .course-detail-card {
+        padding: 18px 15px;
+        border-radius: 16px;
+    }
+
+    .enrollment-header h1,
+    .login-header h1,
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .enrollment-actions,
+    .dashboard-actions,
+    .course-detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .enrollment-back,
+    .enrollment-submit,
+    .dashboard-button,
+    .dashboard-back,
+    .course-detail-actions .btn-back,
+    .course-detail-actions .btn-purple {
+        width: 100%;
+    }
+
+    .dashboard-card-content h2 {
+        font-size: 18px;
+    }
+
+    .edit-actions {
+        flex-direction: column-reverse;
+    }
+
+    .edit-actions .btn {
+        width: 100%;
+    }
+
+    .form-card .card-body,
+    .edit-card .card-body {
+        padding: 19px !important;
+    }
+
+    .course-filter .col-md-3 {
+        width: 100%;
+    }
+
+    .course-filter .d-flex {
+        width: 100%;
+    }
+
+    .data-header,
+    .courses-section > .d-flex {
+        align-items: flex-start !important;
+    }
+}
 
 /* =========================================
-   6. HEADER PENDAFTARAN
+   KURSUSKU - HALAMAN DAFTAR KURSUS
 ========================================= */
 
-.enrollment-header {
+.courses-page {
+    padding-left: 30px;
+    padding-right: 30px;
+    background: #f8f7fc;
+    min-height: 100vh;
+}
+
+/* CONTAINER UTAMA */
+
+.courses-section {
+    background: linear-gradient(135deg, #f1e5ff, #f7efff);
+    padding: 35px;
+    border-radius: 25px;
+    min-height: 600px;
+}
+
+/* LABEL */
+
+.section-label {
+    display: inline-block;
+    background: #e9d8ff;
+    color: #7946c7;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* JUDUL */
+
+.courses-title {
+    color: #59329b;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.courses-title i {
+    color: #8952dc;
+}
+
+.courses-subtitle {
+    color: #79688f;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TOMBOL UNGU
+========================================= */
+
+.btn-purple {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #7541d0, #a16af1);
+    color: #ffffff !important;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-purple:hover {
+    background: linear-gradient(135deg, #6030b6, #8750dc);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 65, 190, 0.2);
+}
+
+/* =========================================
+   FORM PENCARIAN
+========================================= */
+
+.course-filter .form-control,
+.course-filter .form-select {
+    height: 49px;
+    background-color: #ffffff;
+    border: 1px solid #dfd1f2;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: #29213b;
+    font-size: 15px;
+}
+
+.course-filter .form-control:focus,
+.course-filter .form-select:focus {
+    border-color: #9460df;
+    box-shadow: 0 0 0 3px rgba(148, 96, 223, 0.13);
+}
+
+.btn-search {
+    min-width: 90px;
+}
+
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 49px;
+    background: transparent;
+    border: 1px solid #9270bb;
+    color: #7650a5;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 15px;
+}
+
+.btn-reset:hover {
+    background: #e9dcfa;
+    color: #59329b;
+}
+
+/* =========================================
+   CARD TABEL
+========================================= */
+
+.table-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(95, 55, 145, 0.09);
+    overflow: hidden;
+}
+
+.table-card .card-body {
+    padding: 25px;
+}
+
+/* =========================================
+   TABEL
+========================================= */
+
+.course-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.course-table thead th {
+    background: #eee4fa;
+    color: #5d3994;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 16px 12px;
+    border-bottom: 2px solid #d8c3f2;
+    white-space: nowrap;
+}
+
+.course-table tbody td {
+    padding: 15px 12px;
+    color: #292333;
+    font-size: 14px;
+    border-bottom: 1px solid #eee8f5;
+    vertical-align: middle;
+}
+
+.course-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.course-table tbody tr:hover {
+    background: #faf7ff;
+}
+
+.course-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.course-code {
+    color: #393047;
+    font-weight: 500;
+}
+
+.course-name {
+    color: #241b34 !important;
+    font-weight: 700;
+}
+
+/* =========================================
+   STATUS KURSUS
+========================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
     text-align: center;
+    min-width: 65px;
+}
+
+.status-open {
+    background: #d1fae5;
+    color: #087443;
+}
+
+.status-draft {
+    background: #eadcff;
+    color: #7542bc;
+}
+
+.status-closed {
+    background: #fee2e2;
+    color: #b42323;
+}
+
+/* =========================================
+   TOMBOL DETAIL, EDIT, HAPUS
+========================================= */
+
+.course-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.course-actions form {
+    display: inline-block;
+    margin: 0;
+}
+
+.course-actions .btn {
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+/* DETAIL */
+
+.btn-detail {
+    background: #eee4fa;
+    border: 1px solid #ddc8f5;
+    color: #7545bd;
+}
+
+.btn-detail:hover {
+    background: #ddc8f5;
+    border-color: #c9a9ef;
+    color: #58339a;
+}
+
+/* EDIT */
+
+.btn-edit {
+    background: #8050d5;
+    border: 1px solid #8050d5;
+    color: #ffffff;
+}
+
+.btn-edit:hover {
+    background: #6235b2;
+    border-color: #6235b2;
+    color: #ffffff;
+}
+
+/* HAPUS - BORDER MERAH */
+
+.btn-delete {
+    background: #ffffff !important;
+    color: #dc2626 !important;
+    border: 1.5px solid #dc2626 !important;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.btn-delete:hover {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.18);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   NOTIFIKASI
+========================================= */
+
+.kursusku-alert {
+    background: #e5f8ed;
+    color: #187344;
+    border: 1px solid #b7e8ca;
+    border-radius: 11px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* =========================================
+   DATA KOSONG
+========================================= */
+
+.empty-data {
+    padding: 45px 15px !important;
+    color: #9279b1 !important;
+}
+
+.empty-data i {
+    color: #a77ce0;
+}
+
+/* =========================================
+   INFORMASI DATA
+========================================= */
+
+.data-information {
+    color: #695286;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.data-information i {
+    color: #8952dc;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.course-pagination .pagination {
+    margin-bottom: 0;
+    gap: 5px;
+}
+
+.course-pagination .page-link {
+    border: none;
+    border-radius: 8px !important;
+    color: #7545bd;
+    background: #eee4fa;
+    font-weight: 700;
+    padding: 9px 14px;
+}
+
+.course-pagination .page-item.active .page-link {
+    background: #8050d5;
+    color: #ffffff;
+}
+
+.course-pagination .page-link:hover {
+    background: #d9c5f4;
+    color: #59329b;
+}
+
+.course-pagination .page-item.disabled .page-link {
+    background: #f2ecfa;
+    color: #b8a6ce;
+}
+
+/* =========================================
+   RESPONSIVE TABLET DAN HP
+========================================= */
+
+@media (max-width: 992px) {
+
+    .courses-section {
+        padding: 25px;
+    }
+
+    .courses-title {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .courses-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .courses-section {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .courses-title {
+        font-size: 27px;
+    }
+
+    .courses-subtitle {
+        font-size: 14px;
+    }
+
+    .table-card .card-body {
+        padding: 12px;
+    }
+
+    .course-actions {
+        justify-content: flex-start;
+    }
+
+    .course-filter .btn {
+        flex: 1;
+    }
+
+}
+
+/* =====================================
+   HALAMAN PENDAFTARAN KURSUSKU
+===================================== */
+
+.enrollment-page {
+    background: #f8f7fc;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* SECTION UTAMA */
+
+.enrollment-section {
+    background: linear-gradient(135deg, #f1e5ff, #f8f2ff);
+    padding: 35px;
+    border-radius: 24px;
+    min-height: 600px;
+}
+
+/* JUDUL */
+
+.enrollment-section .courses-title {
+    color: #59329b;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.enrollment-section .courses-title i {
+    color: #8952dc;
+}
+
+.enrollment-section .courses-subtitle {
+    color: #79688f;
+    font-size: 15px;
+}
+
+/* LABEL */
+
+.enrollment-section .section-label {
+    display: inline-block;
+    background: #e9d8ff;
+    color: #7946c7;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* TOMBOL TAMBAH */
+
+.enrollment-section .btn-purple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #7541d0, #a16af1);
+    color: #fff !important;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.enrollment-section .btn-purple:hover {
+    background: #6030b6;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 65, 190, .2);
+}
+
+/* CARD */
+
+.enrollment-card {
+    background: #fff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(95, 55, 145, .09);
+    overflow: hidden;
+}
+
+.enrollment-card .card-body {
+    padding: 28px;
+}
+
+/* JUDUL TABEL */
+
+.report-heading h3 {
+    color: #59329b;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.report-heading h3 i {
+    color: #8952dc;
+}
+
+.report-heading p {
+    color: #88799e;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* TABEL */
+
+.enrollment-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.enrollment-table thead th {
+    background: #eee4fa;
+    color: #5d3994;
+    padding: 17px 15px;
+    font-size: 14px;
+    font-weight: 800;
+    border-bottom: 2px solid #d8c3f2;
+    white-space: nowrap;
+}
+
+.enrollment-table tbody td {
+    padding: 17px 15px;
+    color: #30253e;
+    font-size: 14px;
+    border-bottom: 1px solid #eee8f5;
+    vertical-align: middle;
+}
+
+.enrollment-table tbody tr {
+    transition: .2s;
+}
+
+.enrollment-table tbody tr:hover {
+    background: #faf7ff;
+}
+
+.enrollment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NOMOR */
+
+.number-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eadcff;
+    color: #7542bc;
+    font-weight: 800;
+}
+
+/* NAMA PESERTA */
+
+.participant-name {
+    color: #302044 !important;
+    font-weight: 700;
+}
+
+.participant-name i {
+    color: #9560df;
+    font-size: 17px;
+}
+
+/* EMAIL */
+
+.email-icon {
+    color: #9560df;
+}
+
+/* NAMA KURSUS */
+
+.enrollment-table .course-name {
+    color: #59329b;
+    font-weight: 700;
+}
+
+.course-name i {
+    color: #9560df;
+}
+
+/* STATUS */
+
+.enrollment-status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* STATUS REGISTERED */
+
+.status-registered {
+    background: #d1fae5;
+    color: #087443;
+}
+
+/* STATUS PENDING */
+
+.status-pending {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+/* STATUS CANCELLED */
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #b42323;
+}
+
+/* STATUS LAINNYA */
+
+.status-active {
+    background: #d1fae5;
+    color: #087443;
+}
+
+/* DATA KOSONG */
+
+.empty-data {
+    padding: 55px 15px !important;
+    color: #9279b1 !important;
+}
+
+.empty-data i {
+    color: #a77ce0;
+}
+
+/* FOOTER */
+
+.enrollment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.data-information {
+    color: #695286;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.data-information i {
+    color: #8952dc;
+}
+
+/* NOTIFIKASI */
+
+.kursusku-alert {
+    background: #e5f8ed;
+    color: #187344;
+    border: 1px solid #b7e8ca;
+    border-radius: 11px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .enrollment-page {
+        padding: 15px;
+    }
+
+    .enrollment-section {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .enrollment-section .courses-title {
+        font-size: 26px;
+    }
+
+    .enrollment-card .card-body {
+        padding: 15px;
+    }
+
+    .report-heading h3 {
+        font-size: 19px;
+    }
+
+}
+
+
+
+/* =========================================================
+   14. PERBAIKAN FINAL DAFTAR KURSUS & PENDAFTARAN
+   Aturan ini sengaja diletakkan paling akhir agar tidak
+   tertimpa oleh CSS lama yang memiliki selector sama.
+========================================================= */
+
+.courses-page,
+.enrollment-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 28px;
+    background: #f7f8fc;
+}
+
+.courses-section,
+.enrollment-section {
+    width: 100%;
+    min-height: 0;
+    padding: 30px;
+    background: linear-gradient(135deg, #f1e5ff 0%, #faf6ff 100%);
+    border: 1px solid #eadcf8;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(86, 59, 145, 0.06);
+}
+
+.courses-title,
+.enrollment-section .courses-title {
+    color: #59329b !important;
+    font-size: clamp(25px, 2.5vw, 34px) !important;
+    font-weight: 800 !important;
+    line-height: 1.3;
+}
+
+.courses-subtitle,
+.enrollment-section .courses-subtitle {
+    color: #79688f !important;
+    font-size: 14px !important;
+    line-height: 1.6;
+}
+
+.section-label,
+.enrollment-section .section-label {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #7946c7 !important;
+    background: #eadcff !important;
+    border: 1px solid #dfd0fa !important;
+    border-radius: 30px;
+    font-size: 11px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.btn-purple,
+.enrollment-section .btn-purple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 19px !important;
+    color: #fff !important;
+    background: linear-gradient(120deg, #7541d0, #a16af1) !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.btn-purple:hover,
+.enrollment-section .btn-purple:hover {
+    color: #fff !important;
+    background: #6030b6 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 65, 190, .18);
+}
+
+.kursusku-alert {
+    padding: 12px 16px !important;
+    margin-bottom: 18px;
+    color: #187344 !important;
+    background: #e5f8ed !important;
+    border: 1px solid #b7e8ca !important;
+    border-radius: 10px !important;
+    font-size: 13px;
+}
+
+.table-card,
+.enrollment-card {
+    width: 100%;
+    overflow: hidden;
+    background: #fff !important;
+    border: 1px solid #eee5f7 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 25px rgba(95, 55, 145, .08) !important;
+}
+
+.table-card .card-body,
+.enrollment-card .card-body {
+    padding: 24px !important;
+}
+
+.report-heading {
+    margin-bottom: 18px;
+}
+
+.report-heading h3 {
+    margin: 0 0 6px;
+    color: #59329b !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+}
+
+.report-heading p {
+    margin: 0;
+    color: #88799e !important;
+    font-size: 13px !important;
+}
+
+.course-table,
+.enrollment-table {
+    width: 100%;
+    margin-bottom: 0 !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #30253e;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+.course-table thead th,
+.enrollment-table thead th {
+    padding: 14px 13px !important;
+    color: #5d3994 !important;
+    background: #eee4fa !important;
+    border-bottom: 2px solid #d8c3f2 !important;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.course-table tbody td,
+.enrollment-table tbody td {
+    padding: 14px 13px !important;
+    color: #30253e;
+    background: #fff;
+    border-bottom: 1px solid #eee8f5 !important;
+    vertical-align: middle;
+}
+
+.course-table tbody tr:hover td,
+.enrollment-table tbody tr:hover td {
+    background: #faf7ff !important;
+}
+
+.course-table tbody tr:last-child td,
+.enrollment-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.enrollment-table {
+    min-width: 650px;
+}
+
+.enrollment-table .participant-name {
+    color: #302044 !important;
+    font-weight: 700;
+}
+
+.enrollment-table .course-name {
+    color: #59329b !important;
+    font-weight: 700;
+}
+
+.number-badge {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    color: #7542bc;
+    background: #eadcff;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.enrollment-status,
+.status-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-registered,
+.status-active,
+.status-open {
+    color: #087443 !important;
+    background: #d1fae5 !important;
+}
+
+.status-pending {
+    color: #a16207 !important;
+    background: #fef3c7 !important;
+}
+
+.status-cancelled,
+.status-closed {
+    color: #b42323 !important;
+    background: #fee2e2 !important;
+}
+
+.status-draft {
+    color: #7542bc !important;
+    background: #eadcff !important;
+}
+
+/* Tombol aksi pada tabel kursus */
+.course-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.course-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.course-actions .btn {
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-detail {
+    color: #7545bd !important;
+    background: #eee4fa !important;
+    border: 1px solid #ddc8f5 !important;
+}
+
+.btn-edit {
+    color: #fff !important;
+    background: #8050d5 !important;
+    border: 1px solid #8050d5 !important;
+}
+
+/* Tombol hapus: putih dengan border merah */
+.course-actions .btn-delete,
+.btn-delete {
+    color: #dc2626 !important;
+    background: #fff !important;
+    border: 1.5px solid #dc2626 !important;
+    border-radius: 9px !important;
+    font-weight: 700;
+}
+
+.course-actions .btn-delete:hover,
+.btn-delete:hover {
+    color: #fff !important;
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+}
+
+.empty-data {
+    padding: 45px 15px !important;
+    color: #9279b1 !important;
+    text-align: center;
+}
+
+.data-information {
+    color: #695286;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.course-pagination .pagination {
+    gap: 5px;
+    margin-bottom: 0;
+}
+
+.course-pagination .page-link {
+    padding: 8px 12px;
+    color: #7545bd;
+    background: #eee4fa;
+    border: 0;
+    border-radius: 8px !important;
+    font-weight: 700;
+}
+
+.course-pagination .page-item.active .page-link {
+    color: #fff;
+    background: #8050d5;
+}
+
+@media (max-width: 768px) {
+    .courses-page,
+    .enrollment-page {
+        padding: 14px 10px;
+    }
+
+    .courses-section,
+    .enrollment-section {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .table-card .card-body,
+    .enrollment-card .card-body {
+        padding: 13px !important;
+    }
+
+    .course-table,
+    .enrollment-table {
+        min-width: 650px;
+    }
+
+    .course-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .courses-section,
+    .enrollment-section {
+        padding: 15px 12px;
+    }
+
+    .courses-title,
+    .enrollment-section .courses-title {
+        font-size: 24px !important;
+    }
+}
+
+/* ==================================================
+   HALAMAN FORMULIR PENDAFTARAN KURSUS
+================================================== */
+
+/* BACKGROUND HALAMAN */
+
+.enrollment-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 25px;
+    background: #f7f5fc;
+}
+
+/* PEMBUNGKUS UTAMA */
+
+.enrollment-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.enrollment-header {
     margin-bottom: 28px;
 }
 
 .enrollment-subtitle {
     display: inline-block;
-    padding: 6px 15px;
-    margin-bottom: 13px;
-
-    color: var(--warna-utama);
-    background: #f0e8fc;
-    border: 1px solid #e0d1fa;
+    color: #8050d5;
+    background: #eee4fa;
+    padding: 8px 16px;
     border-radius: 30px;
-
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .enrollment-header h1 {
-    color: var(--warna-gelap);
-    font-size: clamp(27px, 4vw, 36px);
+    margin: 15px 0 10px;
+    color: #59329b;
+    font-size: 38px;
     font-weight: 800;
-    margin-bottom: 10px;
+    line-height: 1.3;
 }
 
 .enrollment-header p {
-    max-width: 580px;
-    margin: 0 auto;
-
-    color: #70647d;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-
-/* =========================================
-   7. CARD FORMULIR
-========================================= */
-
-.enrollment-panel {
-    position: relative;
-    overflow: hidden;
-
-    padding: 32px;
-
-    background: #ffffff;
-    border: 1px solid var(--warna-border);
-    border-radius: 23px;
-
-    box-shadow: 0 8px 24px rgba(86, 59, 145, 0.09);
-}
-
-.enrollment-panel::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 5px;
-
-    background: linear-gradient(
-        90deg,
-        #7653c7,
-        #bba6f0
-    );
-}
-
-
-/* =========================================
-   8. JUDUL FORMULIR
-========================================= */
-
-.enrollment-panel-heading {
-    margin-bottom: 25px;
-    padding-bottom: 17px;
-    border-bottom: 1px solid #eee8f7;
-}
-
-.enrollment-panel-heading h2 {
-    color: var(--warna-gelap);
-    font-size: 21px;
-    font-weight: 800;
-    margin-bottom: 5px;
-}
-
-.enrollment-panel-heading p {
-    color: #70647d;
-    font-size: 13px;
+    max-width: 750px;
+    color: #79688f;
+    font-size: 15px;
+    line-height: 1.7;
     margin-bottom: 0;
 }
 
+/* PANEL FORMULIR */
 
-/* =========================================
-   9. INPUT FORMULIR
-========================================= */
+.enrollment-panel {
+    width: 100%;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #eadcf8;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(95, 55, 145, 0.08);
+}
+
+/* JUDUL FORMULIR */
+
+.enrollment-panel-heading {
+    margin-bottom: 27px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee7f6;
+}
+
+.enrollment-panel-heading h2 {
+    margin-bottom: 8px;
+    color: #59329b;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.enrollment-panel-heading p {
+    margin-bottom: 0;
+    color: #88799e;
+    font-size: 14px;
+}
+
+/* FIELD INPUT */
 
 .enrollment-field {
-    margin-bottom: 21px;
+    margin-bottom: 22px;
 }
 
 .enrollment-field label {
     display: block;
     margin-bottom: 9px;
-
-    color: var(--warna-gelap);
-    font-size: 13px;
+    color: #4f4168;
+    font-size: 14px;
     font-weight: 700;
 }
 
-.enrollment-field .form-control,
+/* DROPDOWN */
+
 .enrollment-field .form-select {
     width: 100%;
-    min-height: 48px;
-    padding: 11px 14px;
-
-    color: #3d324b;
-    background-color: var(--warna-background);
-
-    border: 1px solid var(--warna-border);
-    border-radius: 11px;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-
+    min-height: 49px;
+    padding: 11px 15px;
+    color: #49385f;
+    background-color: #ffffff;
+    border: 1px solid #ded2ee;
+    border-radius: 10px;
+    font-size: 14px;
     box-shadow: none;
+    transition: all .25s ease;
+    cursor: pointer;
 }
 
-.enrollment-field .form-control:focus,
 .enrollment-field .form-select:focus {
-    border-color: #a58ae3;
-    background: #ffffff;
-
-    box-shadow: 0 0 0 3px rgba(118, 83, 199, 0.12);
+    border-color: #9562df;
+    box-shadow: 0 0 0 4px rgba(128, 80, 213, .12);
+    outline: none;
 }
 
+.enrollment-field .form-select.is-invalid {
+    border-color: #dc3545;
+}
 
-/* =========================================
-   10. INFORMASI KETERSEDIAAN KURSI
-========================================= */
+/* INFORMASI PENDAFTARAN */
 
 .enrollment-availability {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-
-    margin: 23px 0;
-    padding: 15px;
-
-    color: var(--warna-utama);
-    background: #f5f0fc;
-
-    border: 1px solid var(--warna-border);
-    border-radius: 12px;
-
-    font-size: 12px;
-    line-height: 1.7;
+    padding: 15px 17px;
+    margin-top: 25px;
+    color: #65469a;
+    background: #f5efff;
+    border: 1px solid #e5d7f7;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .enrollment-availability span {
-    font-size: 18px;
+    color: #8952d6;
     font-weight: 800;
 }
 
+/* PESAN ERROR */
 
-/* =========================================
-   11. TOMBOL PENDAFTARAN
-========================================= */
+.enrollment-panel .alert-danger {
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* BAGIAN TOMBOL */
 
 .enrollment-actions {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 12px;
-
+    align-items: center;
+    gap: 15px;
     margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #eee7f6;
 }
 
-.enrollment-back,
+/* TOMBOL KEMBALI */
+
+.enrollment-back {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 45px;
+    padding: 10px 22px;
+    color: #7545bd !important;
+    background: #ffffff;
+    border: 1.5px solid #8050d5;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all .25s ease;
+}
+
+.enrollment-back:hover {
+    color: #ffffff !important;
+    background: #8050d5;
+}
+
+/* TOMBOL SIMPAN */
+
 .enrollment-submit {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-
-    padding: 12px 21px;
-
-    border-radius: 11px;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
+    gap: 12px;
+    min-height: 45px;
+    padding: 11px 24px;
+    color: #ffffff !important;
+    background: linear-gradient(120deg, #7541d0, #a16af1);
+    border: 1px solid #8050d5;
+    border-radius: 9px;
+    font-size: 14px;
     font-weight: 700;
-
-    text-decoration: none;
-    transition: 0.25s ease;
     cursor: pointer;
-}
-
-
-/* Tombol kembali */
-
-.enrollment-back {
-    color: var(--warna-utama);
-    background: #f8f4ff;
-    border: 1px solid #e0d1fa;
-}
-
-.enrollment-back:hover {
-    color: var(--warna-gelap);
-    background: #eee6fc;
-}
-
-
-/* Tombol kirim */
-
-.enrollment-submit {
-    color: #ffffff;
-
-    background: linear-gradient(
-        115deg,
-        #7653c7,
-        #9b7bdc
-    );
-
-    border: none;
-
-    box-shadow: 0 6px 15px rgba(118, 83, 199, 0.22);
+    transition: all .25s ease;
 }
 
 .enrollment-submit:hover {
     color: #ffffff;
+    background: #6030b6;
+    border-color: #6030b6;
     transform: translateY(-2px);
-
-    box-shadow: 0 10px 20px rgba(118, 83, 199, 0.3);
+    box-shadow: 0 5px 14px rgba(112, 65, 190, .2);
 }
 
-.enrollment-submit span {
-    font-size: 19px;
+.enrollment-submit:active {
+    transform: translateY(0);
 }
 
-
-/* =========================================
-   12. FOOTER PENDAFTARAN
-========================================= */
+/* FOOTER */
 
 .enrollment-footer {
-    margin-top: 22px;
+    padding: 22px 5px;
+    color: #88799e;
+    font-size: 13px;
     text-align: center;
-
-    color: #887b96;
-    font-size: 11px;
 }
 
+/* RESPONSIVE TABLET */
 
-/* =========================================
-   13. RESPONSIVE UNTUK HP
-========================================= */
-
-@media (max-width: 600px) {
-
-    .navbar-kursusku {
-        padding: 15px 0;
-    }
-
-    .navbar-kursusku .navbar-brand {
-        font-size: 24px;
-    }
-
-    .navbar-kursusku .nav-link {
-        margin-left: 0;
-        padding: 10px 0;
-    }
+@media (max-width: 768px) {
 
     .enrollment-page {
-        padding: 25px 0 35px;
-    }
-
-    .enrollment-wrapper {
-        width: 94%;
-    }
-
-    .enrollment-panel {
-        padding: 24px 19px;
-        border-radius: 19px;
+        padding: 30px 18px;
     }
 
     .enrollment-header h1 {
-        font-size: 27px;
+        font-size: 30px;
     }
 
-    .enrollment-header p {
-        font-size: 12px;
+    .enrollment-panel {
+        padding: 24px;
     }
 
     .enrollment-panel-heading h2 {
-        font-size: 19px;
+        font-size: 22px;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 576px) {
+
+    .enrollment-page {
+        padding: 22px 12px;
+    }
+
+    .enrollment-header h1 {
+        font-size: 26px;
+    }
+
+    .enrollment-header p {
+        font-size: 13px;
+    }
+
+    .enrollment-panel {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .enrollment-panel-heading h2 {
+        font-size: 20px;
     }
 
     .enrollment-actions {
@@ -446,763 +2943,438 @@ body {
     .enrollment-submit {
         width: 100%;
     }
-}
-/* =========================================
-   TOMBOL NAVBAR SELALU MEMILIKI KOTAK
-========================================= */
 
-.navbar-kursusku .navbar-nav .nav-link {
-    display: inline-block !important;
-
-    color: #ffffff !important;
-    background-color: rgba(45, 8, 133, 0.35) !important;
-
-    border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
-    border-radius: 9px !important;
-
-    padding: 9px 18px !important;
-
-    transition: background-color 0.3s ease;
-}
-
-/* Efek hover tanpa menghilangkan kotak */
-.navbar-kursusku .navbar-nav .nav-link:hover {
-    color: #ffffff !important;
-    background-color: #2d0885 !important;
-    border: 1.5px solid #ffffff !important;
-}
-
-/* Kotak tetap terlihat pada tombol aktif */
-.navbar-kursusku .navbar-nav .nav-link.active {
-    color: #ffffff !important;
-    background-color: #2d0885 !important;
-    border: 1.5px solid #ffffff !important;
+    .enrollment-footer {
+        font-size: 11px;
+    }
 }
 
 /* =========================================
-   NAVBAR KURSUSKU - DIGUNAKAN SEMUA HALAMAN
+   CENTER HALAMAN PENDAFTARAN
 ========================================= */
 
-.navbar-kursusku {
-    background: linear-gradient(115deg, #8957ed, #a987f5);
-    padding: 18px 0;
+.enrollment-page {
+    width: 100%;
+    min-height: calc(100vh - 75px);
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f7f5fc;
 }
 
-.navbar-kursusku .navbar-brand {
-    color: #ffffff !important;
-    font-size: 30px;
-    font-weight: 800;
+/* PEMBUNGKUS */
+
+.enrollment-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
-.navbar-kursusku .navbar-nav {
-    gap: 15px;
-}
+/* HEADER CENTER */
 
-.navbar-kursusku .nav-button {
-    display: inline-block;
-    padding: 12px 23px !important;
-    margin-left: 15px;
-
-    color: #ffffff !important;
-    background: rgba(86, 59, 145, 0.35);
-
-    border: 2px solid rgba(255, 255, 255, 0.75);
-    border-radius: 12px;
-
-    font-size: 15px;
-    font-weight: 700;
+.enrollment-header {
     text-align: center;
-
-    transition: all 0.3s ease;
+    margin-bottom: 30px;
 }
 
-/* Efek ketika mouse diarahkan */
-.navbar-kursusku .nav-button:hover {
-    color: #ffffff !important;
-    background: rgba(45, 8, 133, 0.55);
-    border-color: #ffffff;
+.enrollment-header h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #59329b;
+    font-weight: 800;
+    margin-top: 15px;
 }
 
-/* Tombol menu untuk HP */
-.navbar-kursusku .navbar-toggler {
-    border: 2px solid rgba(255, 255, 255, 0.75);
+.enrollment-header p {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+    color: #79688f;
+    line-height: 1.7;
 }
 
-.navbar-kursusku .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-}
-
-@media (max-width: 991px) {
-    .navbar-kursusku .nav-button {
-        display: block;
-        margin: 10px 0;
-    }
-
-    .navbar-kursusku .navbar-nav {
-        gap: 5px;
-    }
-}
-
-/* ===== HALAMAN DAFTAR KURSUS ===== */
-
-.courses-section {
-    background: linear-gradient(135deg, #f0e4ff, #fcf8ff);
-    border-radius: 30px;
-    padding: 45px;
-    min-height: 650px;
-}
-
-.section-label {
+.enrollment-subtitle {
     display: inline-block;
-    padding: 10px 22px;
-    background: #eee2ff;
-    color: #8052ce;
+    padding: 8px 18px;
+    background: #eee4fa;
+    color: #8050d5;
     border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.courses-title {
-    color: #593b91;
-    font-size: 38px;
     font-weight: 800;
 }
 
-.courses-subtitle {
-    color: #75678f;
-    font-size: 17px;
-}
+/* CARD FORMULIR */
 
-/* Tombol tambah */
+.enrollment-panel {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 32px;
 
-.btn-purple {
-    background: #8052ce;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 12px;
-    font-weight: 700;
-}
-
-.btn-purple:hover {
-    background: #6339aa;
-    color: white;
-}
-
-/* Card pembungkus tabel */
-
-.table-card {
-    background: white;
-    border: 1px solid #eadcf8;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(80, 48, 130, 0.07);
-}
-
-/* Tabel */
-
-.course-table {
-    margin-bottom: 0;
-    color: #4f4168;
-    font-size: 15px;
-}
-
-.course-table thead th {
-    background: #eee5fa;
-    color: #593b91;
-    font-weight: 700;
-    padding: 17px 14px;
-    border-bottom: 2px solid #d9c7f0;
-    white-space: nowrap;
-}
-
-.course-table tbody td {
-    padding: 17px 14px;
-    border-color: #eee5f7;
-    vertical-align: middle;
-}
-
-.course-table tbody tr:hover td {
-    background: #f8f3ff;
-}
-
-/* Status */
-
-.status-badge {
-    display: inline-block;
-    background: #e9ddff;
-    color: #7045b2;
-    padding: 7px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* Alert */
-
-.courses-section .alert {
-    border-radius: 12px;
-}
-
-@media (max-width: 768px) {
-    .courses-section {
-        padding: 25px 15px;
-    }
-
-    .courses-title {
-        font-size: 30px;
-    }
-
-    .courses-subtitle {
-        font-size: 15px;
-    }
-}
-
-/* ===== HALAMAN TAMBAH KURSUS ===== */
-
-/* Background utama */
-.courses-section {
-    background: linear-gradient(135deg, #f0e4ff, #fcf8ff);
-    border-radius: 30px;
-    padding: 45px;
-    min-height: 650px;
-}
-
-/* Label dan judul */
-.section-label {
-    display: inline-block;
-    padding: 10px 22px;
-    background: #eee2ff;
-    color: #8052ce;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.courses-title {
-    color: #593b91;
-    font-size: 38px;
-    font-weight: 800;
-}
-
-.courses-subtitle {
-    color: #75678f;
-    font-size: 17px;
-}
-
-/* Card formulir */
-.form-card {
-    background: white;
-    border: 1px solid #eadcf8;
-    border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(80, 48, 130, 0.07);
-}
-
-/* Label input */
-.form-card .form-label {
-    color: #593b91;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-/* Input dan textarea */
-.form-card .form-control,
-.form-card .form-select {
-    border: 1px solid #e2d5f2;
-    border-radius: 12px;
-    padding: 13px 16px;
-    color: #4f4168;
-    font-size: 15px;
-    transition: 0.3s;
-}
-
-.form-card .form-control:focus,
-.form-card .form-select:focus {
-    border-color: #9a72dc;
-    box-shadow: 0 0 0 0.2rem rgba(128, 82, 206, 0.15);
-}
-
-/* Placeholder */
-.form-card .form-control::placeholder {
-    color: #a49ab3;
-}
-
-/* Tombol simpan */
-.btn-purple {
-    background: #8052ce;
-    color: white;
-    border: none;
-    padding: 13px 25px;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.btn-purple:hover {
-    background: #6339aa;
-    color: white;
-}
-
-/* Tombol kembali */
-.btn-back {
-    background: #f0e5ff;
-    color: #8052ce;
-    border: 1px solid #e2d1fa;
-    padding: 13px 25px;
-    border-radius: 12px;
-    font-weight: 700;
-}
-
-.btn-back:hover {
-    background: #e3d1fa;
-    color: #593b91;
-}
-
-/* Tampilan HP */
-@media (max-width: 768px) {
-    .courses-section {
-        padding: 25px 15px;
-    }
-
-    .courses-title {
-        font-size: 30px;
-    }
-
-    .courses-subtitle {
-        font-size: 15px;
-    }
-}
-
-
-/* =========================================
-   HALAMAN DETAIL KURSUS
-========================================= */
-
-.course-detail-section {
-    background: linear-gradient(135deg, #f0e4ff, #fcf8ff);
-    border: 1px solid #eadcf8;
-    box-shadow: 0 10px 30px rgba(80, 48, 130, 0.05);
-}
-
-/* Card detail */
-
-.course-detail-card {
     background: #ffffff;
     border: 1px solid #eadcf8;
-    border-radius: 22px;
-    padding: 35px;
-    box-shadow: 0 10px 30px rgba(80, 48, 130, 0.07);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(95, 55, 145, 0.10);
 }
 
-/* Header detail */
+/* JUDUL FORMULIR */
 
-.course-detail-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+.enrollment-panel-heading {
+    text-align: center;
+    margin-bottom: 28px;
 }
 
-.course-detail-label {
-    display: inline-block;
-    color: #8052ce;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-.course-detail-heading h2 {
-    color: #593b91;
+.enrollment-panel-heading h2 {
+    color: #59329b;
     font-size: 25px;
     font-weight: 800;
-    margin-bottom: 7px;
 }
 
-.course-detail-heading p {
-    color: #75678f;
+.enrollment-panel-heading p {
+    color: #88799e;
     font-size: 14px;
-    margin-bottom: 0;
 }
 
-/* Garis pemisah */
+/* INPUT */
 
-.course-detail-divider {
-    border-bottom: 1px solid #eee5f7;
-    margin: 25px 0;
+.enrollment-field {
+    margin-bottom: 22px;
 }
 
-/* Grid informasi */
-
-.course-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.detail-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 19px;
-    background: #fcfaff;
-    border: 1px solid #eee5f7;
-    border-radius: 14px;
-}
-
-.detail-label {
-    color: #887b96;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.detail-value {
-    color: #593b91;
-    font-size: 15px;
+.enrollment-field label {
+    display: block;
+    color: #4f4168;
     font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-/* Deskripsi */
-
-.detail-description {
-    grid-column: 1 / -1;
-}
-
-/* Status */
-
-.course-detail-card .status-badge {
-    background: #e9ddff;
-    color: #7045b2;
-    padding: 9px 20px;
-    border-radius: 25px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* Tombol */
-
-.course-detail-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-    margin-top: 30px;
-    padding-top: 22px;
-    border-top: 1px solid #eee5f7;
-}
-
-.course-detail-actions .btn-back,
-.course-detail-actions .btn-purple {
-    display: inline-block;
-    text-decoration: none;
-    text-align: center;
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.course-detail-actions .btn-back:hover,
-.course-detail-actions .btn-purple:hover {
-    transform: translateY(-2px);
-}
-
-/* Responsive HP */
-
-@media (max-width: 768px) {
-
-    .course-detail-section {
-        padding: 25px 15px;
-    }
-
-    .course-detail-card {
-        padding: 22px 17px;
-    }
-
-    .course-detail-heading h2 {
-        font-size: 21px;
-    }
-
-    .course-detail-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .detail-description {
-        grid-column: auto;
-    }
-
-    .course-detail-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .course-detail-actions .btn-back,
-    .course-detail-actions .btn-purple {
-        width: 100%;
-    }
-}
-
-/* =========================================
-   TOMBOL AKSI DAFTAR KURSUS
-========================================= */
-
-.btn-detail,
-.btn-edit,
-.btn-delete {
-    padding: 8px 13px;
-    border-radius: 9px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-/* Tombol Detail */
-
-.btn-detail {
-    background: #eee5fa;
-    color: #7045b2;
-    border: 1px solid #d9c7f0;
-}
-
-.btn-detail:hover {
-    background: #d9c7f0;
-    color: #593b91;
-}
-
-/* Tombol Edit */
-
-.btn-edit {
-    background: #8052ce;
-    color: white;
-    border: 1px solid #8052ce;
-}
-
-.btn-edit:hover {
-    background: #6339aa;
-    color: white;
-}
-
-/* Tombol Hapus */
-
-.btn-delete {
-    background: #fff0f0;
-    color: #dc3545;
-    border: 1px solid #f3caca;
-}
-
-.btn-delete:hover {
-    background: #dc3545;
-    color: white;
-}
-
-/* Form hapus */
-
-.course-table form {
-    margin: 0;
-}
-
-/* =========================================
-   TOMBOL AKSI DAFTAR KURSUS
-========================================= */
-
-.btn-detail,
-.btn-edit,
-.btn-delete {
-    padding: 8px 13px;
-    border-radius: 9px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-/* Tombol Detail */
-
-.btn-detail {
-    background: #eee5fa;
-    color: #7045b2;
-    border: 1px solid #d9c7f0;
-}
-
-.btn-detail:hover {
-    background: #d9c7f0;
-    color: #593b91;
-}
-
-/* Tombol Edit */
-
-.btn-edit {
-    background: #8052ce;
-    color: white;
-    border: 1px solid #8052ce;
-}
-
-.btn-edit:hover {
-    background: #6339aa;
-    color: white;
-}
-
-/* Tombol Hapus */
-
-.btn-delete {
-    background: #fff0f0;
-    color: #dc3545;
-    border: 1px solid #f3caca;
-}
-
-.btn-delete:hover {
-    background: #dc3545;
-    color: white;
-}
-
-/* Form hapus */
-
-.course-table form {
-    margin: 0;
-}
-
-/* Merapikan tombol aksi */
-
-.course-table th:last-child,
-.course-table td:last-child {
-    min-width: 245px;
-    white-space: nowrap;
-}
-
-.course-table td:last-child .d-flex {
-    flex-wrap: nowrap !important;
-}
-
-.course-table td:last-child form {
-    margin: 0;
-}
-
-.course-table .btn-detail,
-.course-table .btn-edit,
-.course-table .btn-delete {
-    padding: 8px 12px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-/* ==================================
-   HALAMAN EDIT KURSUS
-================================== */
-
-.edit-card {
-    background: #ffffff;
-    border: 1px solid #eadcfb;
-    border-radius: 24px;
-    box-shadow: 0 12px 35px rgba(91, 52, 150, 0.07);
-    overflow: hidden;
-}
-
-.edit-card-header {
-    border-bottom: 1px solid #eee5fa;
-    padding-bottom: 20px;
-}
-
-.edit-card-header h5 {
-    color: #563b91;
-    font-size: 21px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.edit-card-header p {
-    color: #777087;
-    font-size: 14px;
-    margin-bottom: 0;
-}
-
-.edit-card .form-label {
-    color: #42316e;
-    font-size: 14px;
-    font-weight: 600;
     margin-bottom: 9px;
 }
 
-.edit-input {
-    min-height: 48px;
-    border: 1px solid #e4d7f5;
-    border-radius: 12px;
-    padding: 12px 15px;
-    color: #343044;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    background-color: #fdfbff;
-    transition: all 0.3s ease;
+.enrollment-field .form-select {
+    width: 100%;
+    min-height: 49px;
+    border: 1px solid #ded2ee;
+    border-radius: 10px;
+    padding: 10px 15px;
 }
 
-textarea.edit-input {
-    min-height: 120px;
-    resize: vertical;
+.enrollment-field .form-select:focus {
+    border-color: #8050d5;
+    box-shadow: 0 0 0 4px rgba(128, 80, 213, .12);
 }
 
-.edit-input:focus {
-    border-color: #8957ed;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(137, 87, 237, 0.12);
+/* INFORMASI */
+
+.enrollment-availability {
+    padding: 15px;
+    margin-top: 20px;
+    background: #f5efff;
+    color: #65469a;
+    border: 1px solid #e5d7f7;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-.edit-input::placeholder {
-    color: #aaa1b8;
-}
+/* TOMBOL */
 
-.edit-actions {
+.enrollment-actions {
     display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    border-top: 1px solid #eee5fa;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #eee7f6;
 }
 
-.btn-cancel {
-    background: #ffffff;
-    color: #7653c7;
-    border: 1px solid #d9c5fa;
-    border-radius: 12px;
-    padding: 12px 24px;
-    font-weight: 600;
+.enrollment-back {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 25px;
+
+    color: #7545bd !important;
+    background: white;
+    border: 1.5px solid #8050d5;
+    border-radius: 9px;
+
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.btn-cancel:hover {
-    background: #f4edff;
-    color: #563b91;
-    border-color: #8957ed;
+.enrollment-back:hover {
+    background: #8050d5;
+    color: white !important;
 }
 
-.edit-actions .btn-purple {
-    background: linear-gradient(135deg, #8957ed, #a987f5);
-    color: #ffffff;
+.enrollment-submit {
+    padding: 12px 25px;
+    color: white;
+    background: linear-gradient(120deg, #7541d0, #a16af1);
     border: none;
-    border-radius: 12px;
-    padding: 12px 24px;
-    font-weight: 600;
-    transition: 0.3s ease;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.edit-actions .btn-purple:hover {
-    background: linear-gradient(135deg, #7040ce, #8957ed);
-    color: #ffffff;
-    transform: translateY(-2px);
+.enrollment-submit:hover {
+    background: #6030b6;
 }
+
+/* FOOTER */
+
+.enrollment-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #88799e;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 576px) {
-    .edit-actions {
+
+    .enrollment-page {
+        padding: 25px 14px;
+        align-items: flex-start;
+    }
+
+    .enrollment-header h1 {
+        font-size: 27px;
+    }
+
+    .enrollment-panel {
+        padding: 20px;
+    }
+
+    .enrollment-actions {
         flex-direction: column-reverse;
     }
 
-    .edit-actions .btn {
+    .enrollment-back,
+    .enrollment-submit {
         width: 100%;
     }
+}
 
-    .edit-card .card-body {
-        padding: 22px !important;
+/* =========================================
+   PENDAFTARAN KURSUS - DESAIN SEPERTI LOGIN
+========================================= */
+
+.enrollment-page {
+    min-height: calc(100vh - 75px);
+    width: 100%;
+    padding: 30px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #faf8ff;
+}
+
+/* PEMBUNGKUS */
+
+.enrollment-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.enrollment-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.enrollment-subtitle {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 30px;
+    background: #f0e5ff;
+    color: #8050d5;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* CARD FORMULIR */
+
+.enrollment-panel {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 32px 30px;
+
+    background: #ffffff;
+    border: 1px solid #eadcf8;
+    border-top: 5px solid #9461e8;
+    border-radius: 22px;
+
+    box-shadow: 0 12px 35px rgba(95, 55, 145, 0.10);
+}
+
+/* JUDUL FORMULIR */
+
+.enrollment-panel-heading {
+    text-align: left;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee7f6;
+}
+
+.enrollment-panel-heading h2 {
+    color: #59329b;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.enrollment-panel-heading p {
+    color: #88799e;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* INPUT */
+
+.enrollment-field {
+    margin-bottom: 22px;
+}
+
+.enrollment-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #593b86;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.enrollment-field .form-select {
+    width: 100%;
+    height: 53px;
+    padding: 12px 15px;
+
+    border: 1px solid #e3d5f4;
+    border-radius: 11px;
+
+    color: #49385f;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.enrollment-field .form-select:focus {
+    border-color: #9461e8;
+    box-shadow: 0 0 0 4px rgba(128, 80, 213, .12);
+}
+
+/* INFORMASI */
+
+.enrollment-availability {
+    padding: 15px;
+    margin-top: 20px;
+
+    color: #65469a;
+    background: #f5efff;
+    border: 1px solid #e5d7f7;
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* TOMBOL */
+
+.enrollment-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee7f6;
+}
+
+.enrollment-back {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 48px;
+    padding: 12px 22px;
+
+    color: #8050d5 !important;
+    background: #ffffff;
+    border: 1.5px solid #8050d5;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.enrollment-back:hover {
+    background: #8050d5;
+    color: #ffffff !important;
+}
+
+.enrollment-submit {
+    min-height: 48px;
+    padding: 12px 24px;
+
+    color: #ffffff;
+    background: linear-gradient(120deg, #7950cf, #a77bf2);
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.enrollment-submit:hover {
+    background: #6030b6;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.enrollment-footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #88799e;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .enrollment-page {
+        padding: 25px 15px;
+        align-items: center;
+    }
+
+    .enrollment-panel {
+        padding: 24px 19px;
+        border-radius: 17px;
+    }
+
+    .enrollment-panel-heading h2 {
+        font-size: 22px;
+    }
+
+    .enrollment-actions {
+        flex-direction: column-reverse;
+    }
+
+    .enrollment-back,
+    .enrollment-submit {
+        width: 100%;
     }
 }

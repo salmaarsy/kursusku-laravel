@@ -8,25 +8,16 @@
     <div class="enrollment-wrapper">
 
         {{-- Header --}}
-        <div class="enrollment-header">
-            <span class="enrollment-subtitle">✦ KURSUSKU</span>
-
-            <h1>Pendaftaran Kursus</h1>
-
-            <p>
-                Mulai perjalanan belajar Anda bersama KursusKu.
-                Pilih peserta dan kursus yang ingin didaftarkan.
-            </p>
-        </div>
+      <div class="enrollment-header">
+    <span class="enrollment-subtitle">✦ KURSUSKU</span>
+     <div class="enrollment-panel-heading">
+                <h1>Formulir Pendaftaran</h1>
+               <center> <p>Lengkapi informasi berikut dengan benar.</p>
+            </div>
+</div>
 
         {{-- Formulir --}}
         <div class="enrollment-panel">
-
-            <div class="enrollment-panel-heading">
-                <h2>Formulir Pendaftaran</h2>
-                <p>Lengkapi informasi berikut dengan benar.</p>
-            </div>
-
             <form method="POST" action="{{ route('enrollments.store') }}">
                 @csrf
 
