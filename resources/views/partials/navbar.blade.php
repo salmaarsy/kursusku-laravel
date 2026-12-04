@@ -33,28 +33,25 @@
                 </li>
 
                 {{-- Kursus --}}
+                @auth
+                    @if(in_array(auth()->user()->role, ['admin', 'operator'], true))
+                        <li class="nav-item"><a class="nav-link nav-button" href="{{ route('courses.index') }}">Kursus</a></li>
+                        <li class="nav-item"><a class="nav-link nav-button" href="{{ route('enrollments.index') }}">Laporan</a></li>
+                    @endif
+                @endauth
+
+                {{-- Tombol pendaftaran publik selalu dapat diakses --}}
                 <li class="nav-item">
-                    <a class="nav-link nav-button"
-                       href="{{ route('courses.index') }}">
-                        Kursus
+                    <a class="nav-link nav-button" href="{{ route('public-registration.create') }}">
+                        Pendaftaran Publik
                     </a>
                 </li>
 
-                {{-- Laporan --}}
-                <li class="nav-item">
-                    <a class="nav-link nav-button"
-                       href="{{ route('enrollments.index') }}">
-                        Laporan
-                    </a>
-                </li>
-
-                {{-- Pendaftaran --}}
-                <li class="nav-item">
-                    <a class="nav-link nav-button"
-                       href="{{ route('enrollments.create') }}">
-                        Pendaftaran
-                    </a>
-                </li>
+                @auth
+                    @if(in_array(auth()->user()->role, ['admin', 'operator'], true))
+                        <li class="nav-item"><a class="nav-link nav-button" href="{{ route('enrollments.create') }}">Input Enrollment</a></li>
+                    @endif
+                @endauth
 
                 {{-- Menu Ketika Belum Login --}}
                 @guest

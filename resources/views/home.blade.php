@@ -21,8 +21,8 @@
                 KursusKu menyediakan latihan terarah untuk pemula.
             </p>
 
-            <a href="{{ route('enrollments.create') }}" class="card-link">
-                Daftar Kursus →
+            <a href="{{ route('public-registration.create') }}" class="card-link">
+                Daftar Sekarang →
             </a>
         </div>
 
@@ -70,8 +70,8 @@
 
                     <p>{{ $course['description'] }}</p>
 
-                    <a href="{{ route('enrollments.create') }}" class="card-link">
-                        Pelajari Kursus →
+                    <a href="{{ route('public-registration.create') }}" class="card-link">
+                        Daftar Publik →
                     </a>
 
                 </article>

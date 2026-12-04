@@ -27,6 +27,17 @@ class AdminSeeder extends Seeder
             ]
         );
 
+
+        User::firstOrCreate(
+            ['username' => 'operator'],
+            [
+                'name' => 'Operator Kursus',
+                'email' => 'operator@example.test',
+                'password' => Hash::make('Operator12345'),
+                'role' => 'operator',
+            ]
+        );
+
         User::firstOrCreate(
             ['username' => 'mahasiswa'],
             [

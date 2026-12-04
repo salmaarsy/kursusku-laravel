@@ -65,6 +65,7 @@ class CourseController extends Controller
      */
     public function create()
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
         return view('courses.create');
     }
 
@@ -73,6 +74,7 @@ class CourseController extends Controller
      */
     public function store(StoreCourseRequest $request)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
         Course::create($request->validated());
 
         return to_route('courses.index')
@@ -111,6 +113,7 @@ class CourseController extends Controller
      */
     public function destroy(Course $course)
     {
+        abort_unless(auth()->user()->role === 'admin', 403);
         $course->delete();
 
         return to_route('courses.index')

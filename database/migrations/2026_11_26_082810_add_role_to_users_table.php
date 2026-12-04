@@ -1,26 +1,17 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-   public function up(): void
-{
-    Schema::table('users', function (Blueprint $table) {
-        $table->string('role')->default('user');
-    });
-}
+    /** Kolom role sudah dibuat oleh migration add_username_and_role_to_users_table. */
+    public function up(): void
+    {
+        // Sengaja dikosongkan agar kolom role tidak dibuat dua kali.
+    }
 
-public function down(): void
-{
-    Schema::table('users', function (Blueprint $table) {
-        $table->dropColumn('role');
-    });
-}
-
-}
+    public function down(): void
+    {
+        // Tidak menghapus role karena dimiliki migration sebelumnya.
+    }
+};

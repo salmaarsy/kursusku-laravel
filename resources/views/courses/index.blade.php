@@ -27,10 +27,11 @@
                 </p>
             </div>
 
-            <a href="{{ route('courses.create') }}" class="btn btn-purple">
-                <i class="fas fa-plus me-2"></i>
-                Tambah Kursus
-            </a>
+            @if(auth()->user()->role === 'admin')
+                <a href="{{ route('courses.create') }}" class="btn btn-purple">
+                    <i class="fas fa-plus me-2"></i>Tambah Kursus
+                </a>
+            @endif
 
         </div>
 
@@ -173,35 +174,20 @@
 
                                         <div class="course-actions">
 
-                                            {{-- DETAIL --}}
-                                            <a href="{{ route('courses.show', $course) }}"
-                                               class="btn btn-detail">
-                                                Detail
-                                            </a>
+                                            {{-- Operator hanya mendapat tombol Detail dan Edit --}}
+                                            <a href="{{ route('courses.show', $course) }}" class="btn btn-detail">Detail</a>
+                                            <a href="{{ route('courses.edit', $course) }}" class="btn btn-edit">Edit</a>
 
-                                            {{-- EDIT --}}
-                                            <a href="{{ route('courses.edit', $course) }}"
-                                               class="btn btn-edit">
-                                                Edit
-                                            </a>
-
-                                            {{-- HAPUS --}}
-                                            <form
-                                                action="{{ route('courses.destroy', $course) }}"
-                                                method="POST"
-                                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus kursus ini?')">
-
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <button type="submit"
-                                                        class="btn btn-delete">
-                                                    <i class="fas fa-trash-alt me-1"></i>
-                                                    Hapus
-                                                </button>
-
-                                            </form>
-
+                                            @if(auth()->user()->role === 'admin')
+                                                <form action="{{ route('courses.destroy', $course) }}" method="POST"
+                                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus kursus ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-delete">
+                                                        <i class="fas fa-trash-alt me-1"></i>Hapus
+                                                    </button>
+                                                </form>
+                                            @endif
                                         </div>
 
                                     </td>

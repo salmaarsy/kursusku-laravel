@@ -19,19 +19,18 @@ Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
 
-// ==========================================
-// CRUD COURSE
-// ==========================================
+// Pendaftaran publik: dapat diakses tanpa login
+Route::get('/pendaftaran-publik', [EnrollmentController::class, 'publicCreate'])
+    ->name('public-registration.create');
+Route::post('/pendaftaran-publik', [EnrollmentController::class, 'publicStore'])
+    ->name('public-registration.store');
 
-Route::resource('courses', CourseController::class);
-
-
-// ==========================================
-// CRUD ENROLLMENT
-// ==========================================
-
-Route::resource('enrollments', EnrollmentController::class)
-    ->only(['index', 'create', 'store']);
+// Data operasional hanya untuk Admin dan Operator
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+    Route::resource('courses', CourseController::class);
+    Route::resource('enrollments', EnrollmentController::class)
+        ->only(['index', 'create', 'store']);
+});
 
 
 // ==========================================

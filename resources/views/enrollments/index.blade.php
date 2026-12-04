@@ -69,6 +69,7 @@
                         <thead>
                             <tr>
                                 <th>No.</th>
+                                <th>Foto</th>
                                 <th>Nama Peserta</th>
                                 <th>Email</th>
                                 <th>Nama Kursus</th>
@@ -89,11 +90,17 @@
                                         </span>
                                     </td>
 
-                                    {{-- NAMA PESERTA --}}
-                                    <td class="participant-name">
-                                        <i class="fas fa-user-circle me-2"></i>
-                                        {{ $enrollment->participant->name ?? '-' }}
+                                    {{-- FOTO PESERTA --}}
+                                    <td>
+                                        @if($enrollment->participant?->photo)
+                                            <img src="{{ asset('storage/' . $enrollment->participant->photo) }}" alt="Foto {{ $enrollment->participant->name }}" width="44" height="44" class="rounded-circle" style="object-fit:cover">
+                                        @else
+                                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-secondary" style="width:44px;height:44px"><i class="fas fa-user"></i></span>
+                                        @endif
                                     </td>
+
+                                    {{-- NAMA PESERTA --}}
+                                    <td class="participant-name">{{ $enrollment->participant->name ?? '-' }}</td>
 
                                     {{-- EMAIL --}}
                                     <td>
@@ -119,7 +126,7 @@
                             @empty
 
                                 <tr>
-                                    <td colspan="5" class="text-center empty-data">
+                                    <td colspan="6" class="text-center empty-data">
 
                                         <i class="fas fa-folder-open fa-3x mb-3"></i>
 
